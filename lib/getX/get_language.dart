@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
 class GetLanguage extends GetxController {
-  var isArabic = false.obs;
+  var isArabic = true.obs;
 
   void toggleLanguage() {
     isArabic.value = !isArabic.value;

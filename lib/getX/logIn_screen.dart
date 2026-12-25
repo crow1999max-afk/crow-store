@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../views/home_screen/home_screen.dart';
+import '../views/log_in/log_in.dart';
 
-class SplashScreen extends StatefulWidget {
+class SplashScreenOld extends StatefulWidget {
   static const String KEYLOGIN = 'isLoggedIn';
-  const SplashScreen({super.key});
+  const SplashScreenOld({super.key});
 
   @override
-  State<SplashScreen> createState() => SplashScreenState();
+  State<SplashScreenOld> createState() => _SplashScreenOldState();
 }
 
-class SplashScreenState extends State<SplashScreen> {
+class _SplashScreenOldState extends State<SplashScreenOld> {
   @override
   void initState() {
     super.initState();
@@ -18,57 +20,24 @@ class SplashScreenState extends State<SplashScreen> {
 
   Future<void> _checkLogin() async {
     final prefs = await SharedPreferences.getInstance();
-    final isLoggedIn = prefs.getBool(SplashScreen.KEYLOGIN) ?? false;
+    final isLoggedIn = prefs.getBool(SplashScreenOld.KEYLOGIN) ?? false;
     await Future.delayed(const Duration(seconds: 2));
     if (!mounted) return;
     if (isLoggedIn) {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const HomeScreenWrapper(),
-        ),
-      );
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const HomeScreen(name: '')));
     } else {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const LoginScreenWrapper(),
-        ),
-      );
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const LogInScreen()));
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.store, size: 100, color: Colors.red[700]),
-            const SizedBox(height: 20),
-            const Text('متجر الغراب', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 10),
-            const CircularProgressIndicator(),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class HomeScreenWrapper extends StatelessWidget {
-  const HomeScreenWrapper({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: Text('Home')));
-  }
-}
-
-class LoginScreenWrapper extends StatelessWidget {
-  const LoginScreenWrapper({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: Text('Login')));
+    return Scaffold(body: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+      Icon(Icons.store, size: 100, color: Colors.red[700]),
+      const SizedBox(height: 20),
+      const Text('متجر الغراب', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+      const SizedBox(height: 10),
+      const CircularProgressIndicator(),
+    ])));
   }
 }
